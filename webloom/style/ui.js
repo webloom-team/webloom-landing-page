@@ -401,56 +401,6 @@
     });
   }
 
-  function initProjectDialogs() {
-    document.querySelectorAll("[data-project-dialog]").forEach(function (dialog) {
-      var panels = Array.prototype.slice.call(dialog.querySelectorAll("[data-project-panel]"));
-      var close = dialog.querySelector("[data-dialog-close]");
-      var lastTrigger = null;
-
-      document.querySelectorAll("[data-project-open]").forEach(function (trigger) {
-        trigger.addEventListener("click", function () {
-          var name = trigger.dataset.projectOpen;
-          var panel = panels.find(function (item) {
-            return item.dataset.projectPanel === name;
-          });
-          if (!panel) return;
-          lastTrigger = trigger;
-          panels.forEach(function (item) {
-            item.hidden = item !== panel;
-          });
-          if (typeof dialog.showModal === "function") {
-            dialog.showModal();
-          } else {
-            dialog.setAttribute("open", "");
-          }
-          document.body.classList.add("dialog-open");
-          if (close) close.focus();
-        });
-      });
-
-      function closeDialog() {
-        if (typeof dialog.close === "function") {
-          dialog.close();
-        } else {
-          dialog.removeAttribute("open");
-        }
-        document.body.classList.remove("dialog-open");
-        if (lastTrigger) lastTrigger.focus();
-      }
-
-      if (close) close.addEventListener("click", closeDialog);
-      dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) closeDialog();
-      });
-      dialog.addEventListener("close", function () {
-        document.body.classList.remove("dialog-open");
-      });
-      dialog.addEventListener("cancel", function () {
-        document.body.classList.remove("dialog-open");
-      });
-    });
-  }
-
   function initYear() {
     document.querySelectorAll("[data-year]").forEach(function (node) {
       node.textContent = new Date().getFullYear();
@@ -467,7 +417,6 @@
     initActiveNav();
     initTabs();
     initLeadDemo();
-    initProjectDialogs();
     initYear();
   }
 
